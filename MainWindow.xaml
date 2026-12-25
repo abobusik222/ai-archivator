@@ -1,0 +1,205 @@
+<Window x:Class="ArchiveEasy.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Архиватор — простое сжатие"
+        Width="780" Height="760" MinWidth="680" MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Background="#070707" Foreground="#F1EDE4"
+        FontFamily="Segoe UI" FontSize="14"
+        AllowDrop="True" DragOver="Window_DragOver" Drop="Window_Drop">
+    <Window.Resources>
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Foreground" Value="#070707"/>
+            <Setter Property="Background" Value="#F1EDE4"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="18,12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="12"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#DED8CA"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.42"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="GhostButton" TargetType="Button">
+            <Setter Property="Foreground" Value="#F1EDE4"/>
+            <Setter Property="Background" Value="#0B0B0A"/>
+            <Setter Property="BorderBrush" Value="#3A3832"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="13,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#F1EDE4"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#1B1A18"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.42"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ChoiceRadio" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="#F1EDE4"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="bd" Background="#0B0B0A" BorderBrush="#292824"
+                                BorderThickness="1" CornerRadius="10" Padding="12,10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#F1EDE4"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#F1EDE4"/>
+                                <Setter Property="Foreground" Value="#070707"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#F1EDE4"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="30,24,30,22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="АРХИВАТОР" FontSize="36" FontWeight="SemiBold" Foreground="#F1EDE4"/>
+            <TextBlock Text="выбери папку · формат · пресет · сожми"
+                       Foreground="#8F8A82" FontSize="13" Margin="0,3,0,0"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="#111110" BorderBrush="#292824" BorderThickness="1"
+                CornerRadius="14" Padding="18,13">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="ПАПКА" FontSize="10" FontWeight="SemiBold" Foreground="#8F8A82"/>
+                    <TextBlock x:Name="FolderPathText" Text="перетащи папку сюда или нажми «Выбрать папку»"
+                               FontSize="17" Foreground="#F1EDE4" TextWrapping="Wrap" Margin="0,4,12,0"/>
+                    <TextBlock x:Name="FolderHintText" Text="Архив будет создан рядом с папкой"
+                               FontSize="11" Foreground="#77736C" Margin="0,3,0,0"/>
+                </StackPanel>
+                <Button Grid.Column="1" x:Name="ChooseButton" Content="ВЫБРАТЬ ПАПКУ"
+                        Style="{StaticResource GhostButton}" VerticalAlignment="Center"
+                        Click="ChooseButton_Click"/>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="2" x:Name="FormatPanel" Orientation="Horizontal" Margin="0,15,0,0">
+            <TextBlock Text="ФОРМАТ" Width="82" VerticalAlignment="Center"
+                       FontSize="10" FontWeight="SemiBold" Foreground="#8F8A82"/>
+            <RadioButton x:Name="RarRadio" Style="{StaticResource ChoiceRadio}"
+                         GroupName="Format" Content="RAR" IsChecked="True"/>
+            <RadioButton x:Name="ZipRadio" Style="{StaticResource ChoiceRadio}"
+                         GroupName="Format" Content="ZIP"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" x:Name="PresetPanel" Margin="0,12,0,0">
+            <TextBlock Text="ПРЕСЕТ" FontSize="10" FontWeight="SemiBold" Foreground="#8F8A82"/>
+            <UniformGrid Columns="4" Margin="0,6,0,0">
+                <RadioButton x:Name="FastRadio" Style="{StaticResource ChoiceRadio}"
+                             GroupName="Preset" Content="Быстро"/>
+                <RadioButton x:Name="NormalRadio" Style="{StaticResource ChoiceRadio}"
+                             GroupName="Preset" Content="Обычный" IsChecked="True"/>
+                <RadioButton x:Name="MaximumRadio" Style="{StaticResource ChoiceRadio}"
+                             GroupName="Preset" Content="Максимум"/>
+                <RadioButton x:Name="ExtremeRadio" Style="{StaticResource ChoiceRadio}"
+                             GroupName="Preset" Content="Экстремально"/>
+            </UniformGrid>
+        </StackPanel>
+
+        <TextBlock Grid.Row="4" x:Name="PresetHint" Margin="0,10,0,0"
+                   Foreground="#8F8A82" FontSize="12.5" TextWrapping="Wrap"/>
+
+        <Button Grid.Row="5" x:Name="CompressButton" Content="СЖАТЬ"
+                Style="{StaticResource PrimaryButton}" Height="54" Margin="0,13,0,0"
+                IsEnabled="False" Click="CompressButton_Click"/>
+
+        <StackPanel Grid.Row="6" Margin="0,12,0,0">
+            <ProgressBar x:Name="WorkProgress" Height="6" Visibility="Collapsed"
+                         IsIndeterminate="True" Foreground="#F1EDE4" Background="#262522"
+                         BorderThickness="0"/>
+            <TextBlock x:Name="StatusText" Margin="0,8,0,0" Foreground="#8F8A82"
+                       FontSize="12.5" TextWrapping="Wrap"
+                       Text="Выбери папку и нажми «Сжать»."/>
+        </StackPanel>
+
+        <Border Grid.Row="7" x:Name="ResultPanel" Visibility="Collapsed"
+                Background="#111110" BorderBrush="#292824" BorderThickness="1"
+                CornerRadius="14" Padding="16,13" Margin="0,12,0,0"
+                VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock Text="ГОТОВО" FontSize="10" FontWeight="SemiBold" Foreground="#8F8A82"/>
+                <TextBlock x:Name="ResultTitle" FontSize="21" FontWeight="SemiBold"
+                           Foreground="#F1EDE4" Margin="0,4,0,0"/>
+                <TextBlock x:Name="ResultStatsText" Foreground="#F1EDE4" FontSize="13.5"
+                           TextWrapping="Wrap" Margin="0,6,0,0"/>
+                <TextBlock x:Name="ResultPathText" Foreground="#8F8A82" FontFamily="Consolas"
+                           FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                <Button x:Name="OpenFolderButton" Content="ОТКРЫТЬ ПАПКУ"
+                        Style="{StaticResource GhostButton}" HorizontalAlignment="Left"
+                        Margin="0,10,0,0" Click="OpenFolderButton_Click"/>
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</Window>
