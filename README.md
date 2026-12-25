@@ -6,6 +6,12 @@
 
 Автономная программа для Windows, не связанная с другими программами и сервисами.
 
+## Скачать
+
+**[⬇ Скачать Archivator-v1.0.0-win-x64.exe (133 МБ)](https://github.com/abobusik222/ai-archivator/releases/latest)** — self-contained portable EXE для Windows x64. Ничего доустанавливать не нужно.
+
+Все релизы и исходники: https://github.com/abobusik222/ai-archivator/releases
+
 ## Как пользоваться
 
 1. Запусти `Архиватор` (`bin\Release\net10.0-windows\Archivator.exe`).
